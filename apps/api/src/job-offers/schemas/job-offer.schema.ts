@@ -1,6 +1,6 @@
-
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument, Types } from 'mongoose';
+import { HydratedDocument, Schema as MongooseSchema, Types } from 'mongoose';
+import type { JobAnalysis } from '@job-offer-ai/shared';
 import { User } from '../../users/schemas/user.schema.js';
 
 export type JobOfferDocument = HydratedDocument<JobOffer>;
@@ -33,6 +33,15 @@ export class JobOffer {
   })
   description: string;
 
+  @Prop({ min: 0 })
+  salary?: number;
+
+  @Prop({ trim: true, maxlength: 10 })
+  currency?: string;
+
+  @Prop({ trim: true, maxlength: 100 })
+  employmentType?: string;
+
   @Prop({
     trim: true,
   })
@@ -52,7 +61,12 @@ export class JobOffer {
     default: JobOfferStatus.PENDING,
   })
   status: JobOfferStatus;
+
+  @Prop({ type: MongooseSchema.Types.Mixed })
+  analysis?: JobAnalysis;
+
+  declare createdAt: Date;
+  declare updatedAt: Date;
 }
 
-export const JobOfferSchema =
-  SchemaFactory.createForClass(JobOffer);
+export const JobOfferSchema = SchemaFactory.createForClass(JobOffer);

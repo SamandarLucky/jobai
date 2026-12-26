@@ -1,0 +1,22 @@
+{
+  "name": "job-offer-ai",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run build:shared && npm run start:dev --workspace=@job-offer-ai/api",
+    "dev:bot": "npm run build:shared && npm run dev --workspace=@job-offer-ai/bot",
+    "dev:admin": "npm run build:shared && npm run dev --workspace=@job-offer-ai/admin",
+    "build:shared": "npm run build --workspace=@job-offer-ai/shared",
+    "build:api": "npm run build:shared && npm run build --workspace=@job-offer-ai/api",
+    "build:bot": "npm run build:shared && npm run build --workspace=@job-offer-ai/bot",
+    "build:admin": "npm run build:shared && npm run build --workspace=@job-offer-ai/admin"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "grammy": "^1.48.0"
+  }
+}

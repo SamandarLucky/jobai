@@ -1,4 +1,3 @@
-
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 
@@ -39,6 +38,9 @@ export class User {
     default: UserRole.USER,
   })
   role: UserRole;
+
+  declare createdAt: Date;
+  declare updatedAt: Date;
 }
 
 export const UserSchema = SchemaFactory.createForClass(User);
